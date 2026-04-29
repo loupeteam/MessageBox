@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Library xmlns="http://br-automation.co.at/AS/Library" Version="0.11.4" SubType="Binary">
+<Library xmlns="http://br-automation.co.at/AS/Library" Version="0.12.0" SubType="Binary">
   <Files>
     <File Description="Exported data types">HMITools.typ</File>
     <File Description="Exported constants">HMITools.var</File>
@@ -17,10 +17,11 @@
   <Dependencies>
     <Dependency ObjectName="FileIO" />
     <Dependency ObjectName="standard" />
-    <Dependency ObjectName="RingBufLib" FromVersion="0.02.0" />
-    <Dependency ObjectName="AsArLog" />
+    <Dependency ObjectName="RingBufLib" FromVersion="0.2.0" />
+    <Dependency ObjectName="ArEventLog" />
     <Dependency ObjectName="LogThat" />
     <Dependency ObjectName="AsBrStr" />
-    <Dependency ObjectName="StringExt" FromVersion="0.04.0" />
+    <Dependency ObjectName="StringExt" FromVersion="0.4.0" />
+    <Dependency ObjectName="astime" />
   </Dependencies>
 </Library>

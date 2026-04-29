@@ -1,6 +1,6 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
-/* hmitools 0.11.4 */
+/* hmitools 0.12.0 */
 
 #ifndef _HMITOOLS_
 #define _HMITOOLS_
@@ -9,7 +9,7 @@ extern "C"
 {
 #endif
 #ifndef _hmitools_VERSION
-#define _hmitools_VERSION 0.11.4
+#define _hmitools_VERSION 0.12.0
 #endif
 
 #include <bur/plctypes.h>
@@ -18,8 +18,9 @@ extern "C"
 #define _BUR_PUBLIC
 #endif
 #ifdef _SG3
-		#include "AsArLog.h"
+		#include "ArEventLog.h"
 		#include "AsBrStr.h"
+		#include "astime.h"
 		#include "FileIO.h"
 		#include "standard.h"
 		#include "ringbuflib.h"
@@ -27,8 +28,9 @@ extern "C"
 		#include "stringext.h"
 #endif
 #ifdef _SG4
-		#include "AsArLog.h"
+		#include "ArEventLog.h"
 		#include "AsBrStr.h"
+		#include "astime.h"
 		#include "FileIO.h"
 		#include "standard.h"
 		#include "ringbuflib.h"
@@ -36,8 +38,9 @@ extern "C"
 		#include "stringext.h"
 #endif
 #ifdef _SGC
-		#include "AsArLog.h"
+		#include "ArEventLog.h"
 		#include "AsBrStr.h"
+		#include "astime.h"
 		#include "FileIO.h"
 		#include "standard.h"
 		#include "ringbuflib.h"
@@ -395,7 +398,7 @@ typedef struct LogView_STAT_typ
 {	plcbit Done;
 	plcbit Busy;
 	plcbit Error;
-	unsigned short ErrorID;
+	signed long ErrorID;
 	plcstring ErrorString[81];
 } LogView_STAT_typ;
 
@@ -404,32 +407,24 @@ typedef struct LogView_OUT_typ
 	unsigned long NumberAlarms;
 } LogView_OUT_typ;
 
-typedef struct asarlogREAD
-{	unsigned long len;
-	unsigned long lenBin;
-	unsigned long lenAscii;
-	unsigned long logLevel;
+typedef struct ArEventLogREAD
+{	unsigned long lenAscii;
 	unsigned long errornr;
-	unsigned char taskName[36];
-	unsigned long errYear;
-	unsigned long errMonth;
-	unsigned long errDay;
-	unsigned long errHour;
-	unsigned long errMinute;
-	unsigned long errSecond;
-	unsigned long errMilliSec;
-	unsigned long errMicroSec;
-} asarlogREAD;
+	struct DTStructure errTime;
+} ArEventLogREAD;
 
 typedef struct LogView_GetAlarm
-{	struct AsArLogRead ReadItem;
-	struct asarlogREAD ReadData;
+{	struct ArEventLogRead ReadItem;
+	struct ArEventLogReadAddData ReadAddData;
+	struct ArEventLogREAD ReadData;
+	struct UtcDT_TO_LocalDTStructure convertUTC;
 	unsigned char BinaryData[256];
 	unsigned char ASCIIData[256];
 } LogView_GetAlarm;
 
 typedef struct LogView_Internal_typ
-{	struct AsArLogGetInfo GetInfo;
+{	struct ArEventLogGetIdent GetIdent;
+	struct ArEventLogGetLatestRecordID GetRecordID;
 	struct LogView_GetAlarm GetTopAlarm;
 	struct LogView_GetAlarm GetBottomAlarm;
 	struct Buffer_typ Buffer;
@@ -687,8 +682,8 @@ _BUR_PUBLIC plcbit HMI_OpenTouchpad(unsigned short* StatusDP);
 _BUR_PUBLIC plcbit EditorControl(struct HMI_EditControl_typ* Editor);
 _BUR_PUBLIC unsigned short ControlTouch(unsigned short* StatusDP);
 _BUR_PUBLIC plcbit ControlDismiss(unsigned short* StatusDP);
-_BUR_PUBLIC unsigned long LogViewerGetAlarmString(struct LogView_GetAlarm* t, unsigned long AlarmIndex, unsigned long LoggerIdent, plcstring* OutputString);
-_BUR_PUBLIC plcbit LogViewerCreateString(struct asarlogREAD* ReadData, unsigned char ASCIIData[256], plcstring* OutputString);
+_BUR_PUBLIC unsigned long LogViewerGetAlarmString(struct LogView_GetAlarm* t, ArEventLogRecordIDType recordId, ArEventLogIdentType LoggerIdent, plcstring* OutputString);
+_BUR_PUBLIC plcbit LogViewerCreateString(struct ArEventLogREAD* ReadData, unsigned char ASCIIData[256], plcstring* OutputString);
 _BUR_PUBLIC unsigned long EditControl_CS_replaceline(plcstring* Text, unsigned short Line, plcstring* Output);
 _BUR_PUBLIC unsigned long EditControl_CS_append(plcstring* Text, plcstring* Output);
 _BUR_PUBLIC unsigned long EditControl_CS_getline(unsigned short Line, plcstring* Output);

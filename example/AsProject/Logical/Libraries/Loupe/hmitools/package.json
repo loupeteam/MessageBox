@@ -1,6 +1,6 @@
 {
   "name": "@loupeteam/hmitools",
-  "version": "0.11.4",
+  "version": "0.12.0",
   "description": "Loupe's hmitools library for Automation Runtime",
   "homepage": "https://loupeteam.github.io/LoupeDocs/libraries/hmitools.html",
   "scripts": {},
@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@loupeteam/ringbuflib": ">=0.2.0",
+    "@loupeteam/logthat": "*",
     "@loupeteam/stringext": ">=0.4.0"
   }
 }
