@@ -1,3 +1,4 @@
+1.0.0 - Migrate to Automation Studio 6. Set HMITools, RingBufLib, LogThat, and StringExt deps to >=1.0.0.
 0.1.3 - Add 3, 4, and 5 button support
 0.1.2 - Add minimum time between showing message boxes
 0.1.1 - Migrate from AsString to AsBrStr.

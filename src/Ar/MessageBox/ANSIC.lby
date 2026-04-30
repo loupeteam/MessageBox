@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <?AutomationStudio Version=4.5.3.86 SP?>
-<Library Version="0.01.3" SubType="ANSIC" xmlns="http://br-automation.co.at/AS/Library">
+<Library Version="1.0.0" SubType="ANSIC" xmlns="http://br-automation.co.at/AS/Library">
   <Files>
     <File Description="Exported data types">MessageBox.typ</File>
     <File Description="Exported constants">MessageBox.var</File>
@@ -12,7 +12,7 @@
     <File>MessageBox_HMI.c</File>
   </Files>
   <Dependencies>
-    <Dependency ObjectName="RingBufLib" />
-    <Dependency ObjectName="HMITools" />
+    <Dependency ObjectName="RingBufLib" FromVersion="1.0.0" />
+    <Dependency ObjectName="HMITools" FromVersion="1.0.0" />
   </Dependencies>
 </Library>
