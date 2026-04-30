@@ -1,6 +1,6 @@
 /* Automation Studio generated header file */
 /* Do not edit ! */
-/* hmitools 0.12.0 */
+/* HMITools 1.0.0 */
 
 #ifndef _HMITOOLS_
 #define _HMITOOLS_
@@ -8,8 +8,8 @@
 extern "C" 
 {
 #endif
-#ifndef _hmitools_VERSION
-#define _hmitools_VERSION 0.12.0
+#ifndef _HMITools_VERSION
+#define _HMITools_VERSION 1.0.0
 #endif
 
 #include <bur/plctypes.h>
@@ -47,72 +47,6 @@ extern "C"
 		#include "logthat.h"
 		#include "stringext.h"
 #endif
-
-
-/* Constants */
-#ifdef _REPLACE_CONST
- #define ASCII_BACKSLASH 92U
- #define HMI_TREND_MAI_VALUESCALE 3U
- #define HMI_TREND_MAI_SCALECONTAINER 4U
- #define HMI_TREND_MAI_CURVE 15U
- #define HMI_TREND_MAI_CURSOR 1U
- #define HMI_LED_BLINKFAST 3U
- #define HMI_LED_BLINKSLOW 2U
- #define HMI_LED_ON 1U
- #define HMI_LED_OFF 0U
- #define HMI_COMPLETE 1U
- #define HMI_INCOMPLETE 0U
- #define HMI_COLOR_GREEN 10U
- #define HMI_COLOR_YELLOW 46U
- #define HMI_COLOR_RED 4U
- #define HMI_COLOR_GRAY255 255U
- #define HMI_COLOR_GRAY 7U
- #define HMI_COLOR_WHITE 15U
- #define HMI_COLOR_BLACK 0U
- #define HMI_COLOR_FOREGROUND 256U
- #define HMI_INVISIBLE 1
- #define HMI_VISIBLE 0
- #define HMI_LOCKED 1
- #define HMI_UNLOCKED 0
- #define HMI_STRLEN_TIME 9U
- #define HMI_STRLEN_IN 260U
- #define HMI_INVALIDTAB 255U
- #define HMI_MAI_TABS 9U
- #define LIST_BOX_STRING_SIZE 260U
- #define fiEXTENSION 3U
-#else
- _GLOBAL_CONST unsigned char ASCII_BACKSLASH;
- _GLOBAL_CONST unsigned char HMI_TREND_MAI_VALUESCALE;
- _GLOBAL_CONST unsigned char HMI_TREND_MAI_SCALECONTAINER;
- _GLOBAL_CONST unsigned char HMI_TREND_MAI_CURVE;
- _GLOBAL_CONST unsigned char HMI_TREND_MAI_CURSOR;
- _GLOBAL_CONST unsigned char HMI_LED_BLINKFAST;
- _GLOBAL_CONST unsigned char HMI_LED_BLINKSLOW;
- _GLOBAL_CONST unsigned char HMI_LED_ON;
- _GLOBAL_CONST unsigned char HMI_LED_OFF;
- _GLOBAL_CONST unsigned short HMI_COMPLETE;
- _GLOBAL_CONST unsigned short HMI_INCOMPLETE;
- _GLOBAL_CONST unsigned short HMI_COLOR_GREEN;
- _GLOBAL_CONST unsigned short HMI_COLOR_YELLOW;
- _GLOBAL_CONST unsigned short HMI_COLOR_RED;
- _GLOBAL_CONST unsigned short HMI_COLOR_GRAY255;
- _GLOBAL_CONST unsigned short HMI_COLOR_GRAY;
- _GLOBAL_CONST unsigned short HMI_COLOR_WHITE;
- _GLOBAL_CONST unsigned short HMI_COLOR_BLACK;
- _GLOBAL_CONST unsigned short HMI_COLOR_FOREGROUND;
- _GLOBAL_CONST plcbit HMI_INVISIBLE;
- _GLOBAL_CONST plcbit HMI_VISIBLE;
- _GLOBAL_CONST plcbit HMI_LOCKED;
- _GLOBAL_CONST plcbit HMI_UNLOCKED;
- _GLOBAL_CONST unsigned char HMI_STRLEN_TIME;
- _GLOBAL_CONST unsigned short HMI_STRLEN_IN;
- _GLOBAL_CONST unsigned char HMI_INVALIDTAB;
- _GLOBAL_CONST unsigned char HMI_MAI_TABS;
- _GLOBAL_CONST unsigned short LIST_BOX_STRING_SIZE;
- _GLOBAL_CONST unsigned char fiEXTENSION;
-#endif
-
-
 
 
 /* Datatypes and datatypes of function blocks */
@@ -289,7 +223,7 @@ typedef struct ListBoxFub
 	/* VAR (analog) */
 	plcstring (*Files)[1][261];
 	signed long intIndex;
-	plcstring (*pValue);
+	plcstring *pValue;
 	plcstring oValue[261];
 	/* VAR_INPUT (digital) */
 	plcbit Enable;
@@ -696,6 +630,72 @@ _BUR_PUBLIC plcbit HMI_FindCurrentTab(struct HMI_Basic_typ* t);
 _BUR_PUBLIC signed long FindIndexOfString(plcstring* Value, unsigned long List, unsigned long MaxList);
 _BUR_PUBLIC signed long RecipeMgr(struct RecipeMgr_typ* Rec);
 _BUR_PUBLIC unsigned short GetDataObjectList(unsigned long List, unsigned long MaxObjects);
+
+
+/* Constants */
+#ifdef _REPLACE_CONST
+ #define ASCII_BACKSLASH 92U
+ #define HMI_TREND_MAI_VALUESCALE 3U
+ #define HMI_TREND_MAI_SCALECONTAINER 4U
+ #define HMI_TREND_MAI_CURVE 15U
+ #define HMI_TREND_MAI_CURSOR 1U
+ #define HMI_LED_BLINKFAST 3U
+ #define HMI_LED_BLINKSLOW 2U
+ #define HMI_LED_ON 1U
+ #define HMI_LED_OFF 0U
+ #define HMI_COMPLETE 1U
+ #define HMI_INCOMPLETE 0U
+ #define HMI_COLOR_GREEN 10U
+ #define HMI_COLOR_YELLOW 46U
+ #define HMI_COLOR_RED 4U
+ #define HMI_COLOR_GRAY255 255U
+ #define HMI_COLOR_GRAY 7U
+ #define HMI_COLOR_WHITE 15U
+ #define HMI_COLOR_BLACK 0U
+ #define HMI_COLOR_FOREGROUND 256U
+ #define HMI_INVISIBLE 1
+ #define HMI_VISIBLE 0
+ #define HMI_LOCKED 1
+ #define HMI_UNLOCKED 0
+ #define HMI_STRLEN_TIME 9U
+ #define HMI_STRLEN_IN 260U
+ #define HMI_INVALIDTAB 255U
+ #define HMI_MAI_TABS 9U
+ #define LIST_BOX_STRING_SIZE 260U
+ #define fiEXTENSION 3U
+#else
+ _GLOBAL_CONST unsigned char ASCII_BACKSLASH;
+ _GLOBAL_CONST unsigned char HMI_TREND_MAI_VALUESCALE;
+ _GLOBAL_CONST unsigned char HMI_TREND_MAI_SCALECONTAINER;
+ _GLOBAL_CONST unsigned char HMI_TREND_MAI_CURVE;
+ _GLOBAL_CONST unsigned char HMI_TREND_MAI_CURSOR;
+ _GLOBAL_CONST unsigned char HMI_LED_BLINKFAST;
+ _GLOBAL_CONST unsigned char HMI_LED_BLINKSLOW;
+ _GLOBAL_CONST unsigned char HMI_LED_ON;
+ _GLOBAL_CONST unsigned char HMI_LED_OFF;
+ _GLOBAL_CONST unsigned short HMI_COMPLETE;
+ _GLOBAL_CONST unsigned short HMI_INCOMPLETE;
+ _GLOBAL_CONST unsigned short HMI_COLOR_GREEN;
+ _GLOBAL_CONST unsigned short HMI_COLOR_YELLOW;
+ _GLOBAL_CONST unsigned short HMI_COLOR_RED;
+ _GLOBAL_CONST unsigned short HMI_COLOR_GRAY255;
+ _GLOBAL_CONST unsigned short HMI_COLOR_GRAY;
+ _GLOBAL_CONST unsigned short HMI_COLOR_WHITE;
+ _GLOBAL_CONST unsigned short HMI_COLOR_BLACK;
+ _GLOBAL_CONST unsigned short HMI_COLOR_FOREGROUND;
+ _GLOBAL_CONST plcbit HMI_INVISIBLE;
+ _GLOBAL_CONST plcbit HMI_VISIBLE;
+ _GLOBAL_CONST plcbit HMI_LOCKED;
+ _GLOBAL_CONST plcbit HMI_UNLOCKED;
+ _GLOBAL_CONST unsigned char HMI_STRLEN_TIME;
+ _GLOBAL_CONST unsigned short HMI_STRLEN_IN;
+ _GLOBAL_CONST unsigned char HMI_INVALIDTAB;
+ _GLOBAL_CONST unsigned char HMI_MAI_TABS;
+ _GLOBAL_CONST unsigned short LIST_BOX_STRING_SIZE;
+ _GLOBAL_CONST unsigned char fiEXTENSION;
+#endif
+
+
 
 
 __asm__(".section \".plc\"");
